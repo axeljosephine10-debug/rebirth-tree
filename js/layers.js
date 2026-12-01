@@ -263,7 +263,7 @@ addLayer("p", {
       return inChallenge("sp",11) ? 0.35 : 0.75
     }, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
-        mult = new Decimal(10000)
+        mult = new Decimal(1e300)
         if(hasMilestone("p",6)) mult = mult.mul(layers.p.milestones[6].effect())
         if(hasUpgrade("p",22)) mult = mult.mul(10)
         mult = mult.mul(buyableEffect("et",12))
