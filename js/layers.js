@@ -14,8 +14,8 @@ addLayer("r", {
     baseAmount() {return player.points}, // Get the current amount of baseResource
     type: "custom",
     getNextAt(){
-      let costs = [5,100,25000,2500000,1e23,9.99e95,"eeeee9","1e1100","eeeee9"]
-      if(hasAchievement("a",51)) costs[6] = "1e265";
+      let costs = [1,10,250,2500,1e20,9.99e70,"eeeee8","1e1000","eeeee8"]
+      if(hasAchievement("a",51)) costs[6] = "1e210";
       return new Decimal(costs[player[this.layer].points])
     },
     getResetGain(){
@@ -263,7 +263,7 @@ addLayer("p", {
       return inChallenge("sp",11) ? 0.35 : 0.75
     }, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
-        mult = new Decimal(1)
+        mult = new Decimal(10000)
         if(hasMilestone("p",6)) mult = mult.mul(layers.p.milestones[6].effect())
         if(hasUpgrade("p",22)) mult = mult.mul(10)
         mult = mult.mul(buyableEffect("et",12))
